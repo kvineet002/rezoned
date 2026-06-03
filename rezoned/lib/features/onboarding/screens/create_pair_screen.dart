@@ -30,15 +30,21 @@ class _CreatePairScreenState extends State<CreatePairScreen> {
 
     try {
       final email = _emailController.text.trim();
-      developer.log('Starting createPair with email: $email', name: 'CreatePairScreen');
-      
+      developer.log(
+        'Starting createPair with email: $email',
+        name: 'CreatePairScreen',
+      );
+
       final pairCode = await context.read<AuthProvider>().createPair(email);
-      
+
       developer.log('Received pair code: $pairCode', name: 'CreatePairScreen');
 
       if (pairCode != null && mounted) {
         context.read<OnboardingProvider>().setPairCode(pairCode);
-        developer.log('Navigating to share-code screen', name: 'CreatePairScreen');
+        developer.log(
+          'Navigating to share-code screen',
+          name: 'CreatePairScreen',
+        );
         context.push('/onboarding/share-code');
       } else {
         developer.log('ERROR: pairCode is null', name: 'CreatePairScreen');
@@ -47,19 +53,26 @@ class _CreatePairScreenState extends State<CreatePairScreen> {
             context: context,
             builder: (ctx) => AlertDialog(
               title: const Text('Error'),
-              content: const Text('Failed to create pair: No pair code received'),
+              content: const Text(
+                'Failed to create pair: No pair code received',
+              ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   child: const Text('OK'),
-                )
+                ),
               ],
             ),
           );
         }
       }
     } catch (e, stackTrace) {
-      developer.log('Error creating pair: $e', name: 'CreatePairScreen', error: e, stackTrace: stackTrace);
+      developer.log(
+        'Error creating pair: $e',
+        name: 'CreatePairScreen',
+        error: e,
+        stackTrace: stackTrace,
+      );
       if (mounted) {
         showDialog(
           context: context,
@@ -70,7 +83,7 @@ class _CreatePairScreenState extends State<CreatePairScreen> {
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text('OK'),
-              )
+              ),
             ],
           ),
         );
